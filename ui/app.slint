@@ -155,7 +155,12 @@ export component AppWindow inherits Window {
                                 spacing: 0px;
                                 
                                 Rectangle {
+                                    horizontal-stretch: 1;
+
                                     TouchArea {
+                                        width: parent.width;
+                                        height: parent.height;
+
                                         clicked => {
                                             select-book(index);
                                         }
@@ -231,9 +236,9 @@ export component AppWindow inherits Window {
                                                 height: 8px;
                                                 border-radius: 4px;
                                                 background: #E0E0E0;
-                                                
+
                                                 Rectangle {
-                                                    width: parent.width * book.progress / book.word_count;
+                                                    width: book.word_count > 0 ? parent.width * book.progress / book.word_count : 0px;
                                                     height: parent.height;
                                                     border-radius: 4px;
                                                     background: #66BB6A;
